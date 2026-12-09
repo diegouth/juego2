@@ -172,6 +172,12 @@ spec, plan, tareas y evidencia. Ver [`docs/sdd/`](docs/sdd/).
 
 > Equipo de una persona: cada integrante abre su rama `feature/...`, la revisa
 > y la fusiona a `main` con `--no-ff` para conservar el historial.
+>
+> El **PR #6** se preparó en [`docs/pr/PR-6-actividad-3.md`](docs/pr/PR-6-actividad-3.md)
+> y se fusionó localmente con `--no-ff` (merge `a588172`) porque el entorno de
+> generación no tenía credenciales para publicar en GitHub. Para publicar el
+> repositorio, la rama, el tag y los adjuntos, sigue
+> [`docs/PUBLICAR-RELEASE.md`](docs/PUBLICAR-RELEASE.md).
 
 ---
 

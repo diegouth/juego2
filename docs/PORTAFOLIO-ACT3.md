@@ -232,6 +232,12 @@ El equipo es de una persona; aun así, cada aportación entró por una rama
 |---|---|---|
 | **Diego Alejandro Franco Partida** | Programación, niveles, arte, audio, puntaje, auditoría, análisis, carga, empaque, documentación y videos | #1–#6 |
 
+> El PR #6 está descrito en [`pr/PR-6-actividad-3.md`](pr/PR-6-actividad-3.md)
+> y se fusionó localmente con `--no-ff` (merge `a588172`); el entorno de
+> generación no tenía credenciales para publicar en GitHub. Los pasos para
+> publicar la rama, el tag y los adjuntos están en
+> [`PUBLICAR-RELEASE.md`](PUBLICAR-RELEASE.md).
+
 ---
 
 ## 8. Análisis de código estático

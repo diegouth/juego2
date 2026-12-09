@@ -26,10 +26,12 @@ func _draw() -> void:
 	var w := tile * 0.32
 	for i in 3:
 		var x := -tile * 0.32 + i * w
-		var pts := PackedVector2Array([
-			Vector2(x, tile * 0.4),
-			Vector2(x + w, tile * 0.4),
-			Vector2(x + w * 0.5, -tile * 0.25),
-		])
+		var pts := PackedVector2Array(
+			[
+				Vector2(x, tile * 0.4),
+				Vector2(x + w, tile * 0.4),
+				Vector2(x + w * 0.5, -tile * 0.25),
+			]
+		)
 		draw_colored_polygon(pts, Color("c8ccd8"))
 		draw_polyline(pts, Color("6b7080"), 1.0)

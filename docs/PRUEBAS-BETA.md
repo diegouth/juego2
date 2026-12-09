@@ -1,9 +1,9 @@
-# 🧪 Reporte de pruebas de Beta — *La Llave del Laberinto* `v0.3-beta`
+# 🧪 Reporte de pruebas — *La Llave del Laberinto* `v1.0.0`
 
-**Materia:** Programación Orientada a Objetos / Desarrollo de Videojuegos — Actividad 2
+**Materia:** Desarrollo de Videojuegos — Actividades 2 y 3
 **Integrante:** Diego Alejandro Franco Partida
-**Fecha de la ronda:** noviembre de 2026
-**Build probada:** rama `feature/puntaje-y-monedas` (base: `v0.2-alpha`)
+**Fecha de la ronda:** 9 de diciembre de 2026
+**Build probada:** rama `feature/actividad-3-liberacion` (release `v1.0.0`)
 **Motor:** Godot 4.7.2 (`gl_compatibility`) · **Lenguaje:** GDScript
 
 ## 1. Alcance de la beta
@@ -64,6 +64,10 @@ Leyenda: ✅ pasa · 🟡 pasa con observación · ❌ falla
 | CP-18 | Alcanzabilidad de mapas (BFS) | Todos los objetos accesibles | Nivel 1: 10/10 · Nivel 2: 10/10 | ✅ |
 | CP-19 | Arranque en Android | Instala y abre sin pantalla en blanco | Correcto en el dispositivo de prueba | ✅ |
 | CP-20 | Rendimiento | 60 FPS estables en escritorio | 60 FPS sostenidos; 30-45 en emulador | 🟡 |
+| CP-21 | Bitácora de auditoría | Se crea un JSONL por sesión con eventos | `session-*.jsonl` con 8+ eventos | ✅ |
+| CP-22 | Cadena SHA-256 | La cadena completa verifica | `AuditLog.verify_chain() = true` | ✅ |
+| CP-23 | Detección de alteración | Un evento modificado invalida la cadena | `verify_events()` devuelve `false` | ✅ |
+| CP-24 | Visor de auditoría | Menú → Registro muestra sesión, eventos y estado | Captura `06-auditoria.png` | ✅ |
 
 ### 4.1 Salida de la suite automática
 
@@ -84,8 +88,17 @@ Leyenda: ✅ pasa · 🟡 pasa con observación · ❌ falla
   PASS  los corazones no bajan de 1 mientras se juega
   PASS  la puerta con llave avanza al nivel 2
   PASS  la llave se consume al cruzar
+  PASS  la bitácora registra eventos (8)
+  PASS  existe el archivo JSONL de auditoría
+  PASS  la bitácora traza inicio y moneda
+  PASS  la bitácora traza daño y nivel
+  PASS  la cadena de hashes SHA-256 es válida
+  PASS  la cadena detecta un evento alterado
 == RESULTADO: 0 fallo(s) ==
 ```
+
+Además, `python3 tools/audit_db.py --verify` confirma las 4 sesiones y 43
+eventos versionados en `docs/auditoria/logs/`.
 
 ## 5. Defectos encontrados en esta ronda
 
@@ -110,13 +123,13 @@ Leyenda: ✅ pasa · 🟡 pasa con observación · ❌ falla
 | Puntaje | Marcador `PUNTOS 0000` + récord persistente en `user://record.cfg` |
 | Oportunidades / intentos | 3 corazones (`MAX_HEARTS`) con invulnerabilidad temporal |
 | Manual de usuario | [`docs/MANUAL.md`](MANUAL.md) |
-| Demo | [`docs/video/demo.mp4`](video/demo.mp4) |
+| Demo | [`docs/video/demo-v1.0.0.mp4`](video/demo-v1.0.0.mp4) |
 | Reporte de pruebas | este documento |
 
 ## 7. Conclusiones y siguientes pasos
 
-La build `v0.3-beta` es **apta para demostración**: 15/15 comprobaciones
-automáticas en verde, 10/10 objetos alcanzables por nivel y los dos defectos de
-severidad media detectados durante la grabación del video ya corregidos.
-Lo siguiente es cerrar D-05 y D-06, añadir un tercer nivel con proyectiles y
-publicar la versión web.
+La build `v1.0.0` es **apta para liberación**: 21/21 comprobaciones automáticas
+en verde, 10/10 objetos alcanzables por nivel, cadena de auditoría verificada y
+0 % de errores en la prueba de carga. D-05 y D-06 siguen abiertos como mejoras
+menores; el siguiente paso es un tercer nivel con proyectiles y una firma de
+release para publicar en Google Play.

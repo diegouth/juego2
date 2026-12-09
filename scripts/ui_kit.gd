@@ -57,11 +57,13 @@ static func draw_heart(canvas: CanvasItem, center: Vector2, filled: bool, scale 
 	var col := RED if filled else Color("454758")
 	canvas.draw_circle(center + Vector2(-3.0, -2.0) * scale, 3.4 * scale, col)
 	canvas.draw_circle(center + Vector2(3.0, -2.0) * scale, 3.4 * scale, col)
-	var pts := PackedVector2Array([
-		center + Vector2(-6.2, -0.6) * scale,
-		center + Vector2(6.2, -0.6) * scale,
-		center + Vector2(0.0, 7.5) * scale,
-	])
+	var pts := PackedVector2Array(
+		[
+			center + Vector2(-6.2, -0.6) * scale,
+			center + Vector2(6.2, -0.6) * scale,
+			center + Vector2(0.0, 7.5) * scale,
+		]
+	)
 	canvas.draw_colored_polygon(pts, col)
 
 
@@ -69,5 +71,9 @@ static func draw_heart(canvas: CanvasItem, center: Vector2, filled: bool, scale 
 static func draw_key(canvas: CanvasItem, center: Vector2, color: Color, scale := 1.0) -> void:
 	var ring := center + Vector2(-2.0, -2.0) * scale
 	canvas.draw_arc(ring, 3.2 * scale, 0.0, TAU, 16, color, 1.6 * scale)
-	canvas.draw_line(ring + Vector2(2.3, 2.3) * scale, center + Vector2(6.0, 6.0) * scale, color, 1.6 * scale)
-	canvas.draw_line(center + Vector2(3.4, 5.4) * scale, center + Vector2(5.6, 3.2) * scale, color, 1.4 * scale)
+	canvas.draw_line(
+		ring + Vector2(2.3, 2.3) * scale, center + Vector2(6.0, 6.0) * scale, color, 1.6 * scale
+	)
+	canvas.draw_line(
+		center + Vector2(3.4, 5.4) * scale, center + Vector2(5.6, 3.2) * scale, color, 1.4 * scale
+	)

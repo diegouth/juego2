@@ -1,6 +1,6 @@
 # 📖 Manual de usuario — *La Llave del Laberinto*
 
-Versión del documento: `v0.3-beta` · Motor: Godot 4.7.2 · Idioma: español
+Versión del documento: `v1.0.0` · Motor: Godot 4.7.2 · Idioma: español
 
 ## 1. Qué es el juego
 
@@ -14,7 +14,7 @@ si los pierdes todos, la partida termina en *Game Over*.
 
 | Plataforma | Requisitos |
 |---|---|
-| Android | Android 6.0 (API 23) o superior, `arm64-v8a` o `x86_64`, ~60 MB libres |
+| Android | Android 7.0 (API 24) o superior, `arm64-v8a` o `x86_64`, ~60 MB libres |
 | PC (desde el código) | Godot 4.7.x, Linux/Windows/macOS, 4 GB de RAM |
 | PC (versión web) | Navegador con WebGL 2 (Chrome, Firefox, Edge actuales) |
 
@@ -22,13 +22,19 @@ si los pierdes todos, la partida termina en *Game Over*.
 
 ### 3.1 Android (formato entregado)
 
-1. Descarga `llave-del-laberinto-v0.2-alpha.apk` desde la sección **Releases**
-   del repositorio.
+1. Descarga `llave-del-laberinto-v1.0.0.apk` desde la sección **Releases**
+   del repositorio (tag `v1.0.0`).
 2. Abre el archivo en el teléfono. Android pedirá permitir *"instalar apps de
    origen desconocido"*: es normal, el APK está firmado con clave de depuración.
 3. Toca **Instalar** y abre **Llave del Laberinto**.
 4. Con el teléfono conectado por USB también puedes usar:
-   `adb install -r build/llave-del-laberinto-v0.2-alpha.apk`.
+   `adb install -r build/llave-del-laberinto-v1.0.0.apk`.
+
+### 3.3 Versión web
+
+Descarga `llave-del-laberinto-v1.0.0-web.zip`, descomprímelo y sírvelo con
+`./tools/serve_web.sh` (abre <http://localhost:8060/>). No abras `index.html`
+directamente: el runtime necesita las cabeceras `COOP`/`COEP`.
 
 ### 3.2 PC desde el código
 
@@ -52,10 +58,11 @@ El personaje se mueve en 8 direcciones y no atraviesa muros.
 
 | Pantalla | Qué encuentras |
 |---|---|
-| **Menú principal** | *Jugar*, *Créditos*, *Salir*. Muestra el récord guardado. |
+| **Menú principal** | *Jugar*, *Créditos*, *Registro*, *Salir*. Muestra el récord guardado. |
 | **Juego** | El laberinto, la HUD con corazones, marcador de puntos, icono de llave, número de nivel y avisos de texto. |
 | **Fin de partida** | *¡Escapaste!* o *Game Over*, puntaje final, récord y botones *Reintentar* / *Menú*. |
-| **Créditos** | Atribución de motor, fuente, arte y audio, con sus licencias. |
+| **Créditos** | Foto y nombre del integrante, atribución de motor, fuente, arte y audio, con sus licencias. |
+| **Registro** | Visor de trazabilidad: sesión, estado de la cadena SHA-256, eventos y botones *Actualizar* / *Volver*. |
 
 ## 6. Reglas y puntaje
 
@@ -81,6 +88,14 @@ El personaje se mueve en 8 direcciones y no atraviesa muros.
   al inicio del nivel tras cada golpe, pero los corazones no se recuperan.
 - La puerta permanece cerrada (y avisa con un texto) si intentas cruzarla sin
   la llave.
+
+## 7.1 Trazabilidad y auditoría
+
+Cada partida crea una sesión en `user://audit/` con eventos (moneda, llave,
+daño, nivel, victoria y fin) encadenados con SHA-256. En el juego puedes abrir
+**Menú → Registro** para ver la sesión, el número de eventos y si la cadena está
+**VERIFICADA** o **ALTERADA**. La documentación completa y las consultas SQL
+están en [`docs/AUDITORIA.md`](AUDITORIA.md).
 
 ## 8. Problemas frecuentes
 

@@ -24,7 +24,9 @@ func _ready() -> void:
 	add_child(_score_label)
 	_on_score_changed(GameState.score)
 
-	_level_label = UiKit.label("NIVEL %d/%d" % [GameState.level_index + 1, GameState.level_count()], 8, UiKit.DIM)
+	_level_label = UiKit.label(
+		"NIVEL %d/%d" % [GameState.level_index + 1, GameState.level_count()], 8, UiKit.DIM
+	)
 	_level_label.position = Vector2(470, 8)
 	_level_label.size = Vector2(158, 12)
 	_level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -76,7 +78,15 @@ func _draw() -> void:
 	var key_on := GameState.has_key
 	UiKit.draw_key(self, Vector2(96, 16), UiKit.GOLD if key_on else Color("454758"), 1.2)
 	if key_on:
-		draw_arc(Vector2(96, 16), 11.0, 0.0, TAU, 20, Color(UiKit.GOLD, 0.15 + 0.15 * sin(_pulse * 4.0)), 1.5)
+		draw_arc(
+			Vector2(96, 16),
+			11.0,
+			0.0,
+			TAU,
+			20,
+			Color(UiKit.GOLD, 0.15 + 0.15 * sin(_pulse * 4.0)),
+			1.5
+		)
 	# Joystick táctil.
 	if _game and _game.get("joystick_active"):
 		var origin: Vector2 = _game.get("joystick_origin")

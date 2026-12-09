@@ -22,17 +22,25 @@ func _ready() -> void:
 
 	var player: Player = game.get("player")
 	check(player != null, "el nivel instancia al jugador")
-	check(GameState.hearts == GameState.MAX_HEARTS, "arranca con %d corazones" % GameState.MAX_HEARTS)
+	check(
+		GameState.hearts == GameState.MAX_HEARTS, "arranca con %d corazones" % GameState.MAX_HEARTS
+	)
 	check(map_has(game, "key_item"), "el nivel 1 contiene una llave")
 	check(map_has(game, "door"), "el nivel 1 contiene una puerta")
-	check(count_nodes(game, "spike.gd") > 0, "el nivel 1 contiene pinchos (%d)" % count_nodes(game, "spike.gd"))
+	check(
+		count_nodes(game, "spike.gd") > 0,
+		"el nivel 1 contiene pinchos (%d)" % count_nodes(game, "spike.gd")
+	)
 
 	var key: Node2D = game.get_node_or_null("key_item")
 	player.global_position = key.global_position
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	check(GameState.has_key, "tocar la llave la recoge")
-	check(GameState.score == GameState.POINTS_KEY, "la llave suma %d puntos (%d)" % [GameState.POINTS_KEY, GameState.score])
+	check(
+		GameState.score == GameState.POINTS_KEY,
+		"la llave suma %d puntos (%d)" % [GameState.POINTS_KEY, GameState.score]
+	)
 
 	var coins := count_nodes(game, "coin.gd")
 	check(coins > 0, "el nivel 1 contiene monedas (%d)" % coins)
@@ -41,7 +49,10 @@ func _ready() -> void:
 	player.global_position = coin.global_position
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	check(GameState.score == before_score + Coin.POINTS, "la moneda suma %d puntos (%d)" % [Coin.POINTS, GameState.score])
+	check(
+		GameState.score == before_score + Coin.POINTS,
+		"la moneda suma %d puntos (%d)" % [Coin.POINTS, GameState.score]
+	)
 	check(not coin.visible, "la moneda recogida desaparece")
 
 	var spike: Node2D = first_node(game, "spike.gd")
@@ -49,8 +60,14 @@ func _ready() -> void:
 	player.global_position = spike.global_position
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	check(GameState.hearts == before - 1, "el pincho quita un corazón (%d -> %d)" % [before, GameState.hearts])
-	check(player.global_position.distance_to(player.start_pos) < 2.0, "tras el golpe reaparece en el inicio")
+	check(
+		GameState.hearts == before - 1,
+		"el pincho quita un corazón (%d -> %d)" % [before, GameState.hearts]
+	)
+	check(
+		player.global_position.distance_to(player.start_pos) < 2.0,
+		"tras el golpe reaparece en el inicio"
+	)
 
 	# Agotar los corazones restantes debe llevar a Game Over.
 	while GameState.hearts > 1:
@@ -66,8 +83,28 @@ func _ready() -> void:
 	check(GameState.level_index == 1, "la puerta con llave avanza al nivel 2")
 	check(not GameState.has_key, "la llave se consume al cruzar")
 
+	# Auditoría: la sesión completa debe quedar en un JSONL con cadena válida.
+	check(AuditLog.events.size() >= 8, "la bitácora registra eventos (%d)" % AuditLog.events.size())
+	check(FileAccess.file_exists(AuditLog.log_path), "existe el archivo JSONL de auditoría")
+	check(
+		_has_event("run_started") and _has_event("coin_collected"),
+		"la bitácora traza inicio y moneda"
+	)
+	check(_has_event("damage") and _has_event("level_completed"), "la bitácora traza daño y nivel")
+	check(AuditLog.verify_chain(), "la cadena de hashes SHA-256 es válida")
+	var tampered: Array = AuditLog.events.duplicate(true)
+	tampered[1]["detail"] = "evento alterado"
+	check(not AuditLog.verify_events(tampered), "la cadena detecta un evento alterado")
+
 	print("== RESULTADO: %d fallo(s) ==" % fails)
 	tree.quit(0 if fails == 0 else 1)
+
+
+func _has_event(event_name: String) -> bool:
+	for ev in AuditLog.events:
+		if str(ev.get("event", "")) == event_name:
+			return true
+	return false
 
 
 func map_has(parent: Node, node_name: String) -> bool:

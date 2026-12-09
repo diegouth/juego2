@@ -34,6 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if game and game.has_method("complete_level"):
 			game.complete_level()
 	elif game and game.has_method("show_hint"):
+		AuditLog.log_event("door_locked", "intento sin llave")
 		game.show_hint("¡NECESITAS LA LLAVE!")
 
 

@@ -4,7 +4,6 @@ extends Node
 
 const DIR := "res://docs/screenshots"
 
-
 var vp: SubViewport
 
 
@@ -33,6 +32,9 @@ func _ready() -> void:
 
 	if _want("05-creditos"):
 		await _shot("res://scenes/credits.tscn", "05-creditos")
+
+	if _want("06-auditoria"):
+		await _shot("res://scenes/audit.tscn", "06-auditoria")
 
 	print("capturas listas")
 	get_tree().quit()

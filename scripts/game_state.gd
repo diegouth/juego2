@@ -6,6 +6,7 @@ signal hearts_changed(value: int)
 signal key_changed(has_key: bool)
 signal score_changed(value: int)
 
+const VERSION := "1.0.0"
 const MAX_HEARTS := 3
 const LEVEL_FILES: Array[String] = [
 	"res://levels/level_1.txt",
@@ -94,6 +95,7 @@ func reset_run() -> void:
 	hearts_changed.emit(hearts)
 	key_changed.emit(has_key)
 	score_changed.emit(score)
+	AuditLog.log_event("run_started", "nivel 1")
 
 
 # --- Puntaje (transacciones del jugador) -------------------------------------
@@ -107,6 +109,7 @@ func add_score(points: int) -> void:
 func collect_coin(points: int) -> void:
 	add_score(points)
 	play_sfx("pickup")
+	AuditLog.log_event("coin_collected", "+%d puntos" % points)
 
 
 ## Guarda el record si la partida lo supera. Devuelve true si es record nuevo.
@@ -115,6 +118,7 @@ func commit_record() -> bool:
 	if is_record:
 		best_score = score
 		_save_record()
+	AuditLog.log_event("run_finished", "victoria=%s record=%s" % [str(won), str(is_record)])
 	return is_record
 
 
@@ -135,6 +139,9 @@ func damage(amount := 1) -> bool:
 	hearts = maxi(hearts - amount, 0)
 	hearts_changed.emit(hearts)
 	play_sfx("damage")
+	AuditLog.log_event("damage", "-%d corazon(es)" % amount)
+	if hearts == 0:
+		AuditLog.log_event("player_down", "sin corazones")
 	return hearts == 0
 
 
@@ -145,6 +152,7 @@ func collect_key() -> void:
 	key_changed.emit(has_key)
 	add_score(POINTS_KEY)
 	play_sfx("pickup")
+	AuditLog.log_event("key_collected", "+%d puntos" % POINTS_KEY)
 
 
 func advance_level() -> void:
@@ -152,6 +160,7 @@ func advance_level() -> void:
 	level_index += 1
 	has_key = false
 	key_changed.emit(has_key)
+	AuditLog.log_event("level_completed", "nivel superado")
 
 
 func level_count() -> int:

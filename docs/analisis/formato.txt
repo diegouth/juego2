@@ -1,0 +1,2 @@
+== gdformat --check ==
+19 files would be left unchanged

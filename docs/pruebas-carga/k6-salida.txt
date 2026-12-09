@@ -1,0 +1,151 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: tests/load/k6-web.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 33 max VUs, 1m10s max duration (incl. graceful stop):
+              * assets: Up to 30 looping VUs for 20s over 3 stages (gracefulRampDown: 3s, exec: assets, gracefulStop: 30s)
+              * wasm: 2 iterations for each of 3 VUs (maxDuration: 40s, exec: wasm, gracefulStop: 30s)
+
+
+running (0m01.0s), 02/33 VUs, 7 complete and 0 interrupted iterations
+assets   [   5% ] 02/30 VUs  01.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m02.0s), 04/33 VUs, 12 complete and 0 interrupted iterations
+assets   [  10% ] 04/30 VUs  02.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m03.0s), 06/33 VUs, 21 complete and 0 interrupted iterations
+assets   [  15% ] 06/30 VUs  03.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m04.0s), 08/33 VUs, 34 complete and 0 interrupted iterations
+assets   [  20% ] 08/30 VUs  04.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m05.0s), 09/33 VUs, 51 complete and 0 interrupted iterations
+assets   [  25% ] 09/30 VUs  05.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m06.0s), 11/33 VUs, 70 complete and 0 interrupted iterations
+assets   [  30% ] 11/30 VUs  06.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m07.0s), 13/33 VUs, 92 complete and 0 interrupted iterations
+assets   [  35% ] 13/30 VUs  07.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m08.0s), 15/33 VUs, 118 complete and 0 interrupted iterations
+assets   [  40% ] 15/30 VUs  08.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m09.0s), 17/33 VUs, 148 complete and 0 interrupted iterations
+assets   [  45% ] 17/30 VUs  09.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m10.0s), 19/33 VUs, 183 complete and 0 interrupted iterations
+assets   [  50% ] 19/30 VUs  10.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m11.0s), 21/33 VUs, 222 complete and 0 interrupted iterations
+assets   [  55% ] 21/30 VUs  11.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m12.0s), 23/33 VUs, 263 complete and 0 interrupted iterations
+assets   [  60% ] 23/30 VUs  12.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m13.0s), 25/33 VUs, 310 complete and 0 interrupted iterations
+assets   [  65% ] 25/30 VUs  13.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m14.0s), 27/33 VUs, 360 complete and 0 interrupted iterations
+assets   [  70% ] 27/30 VUs  14.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m15.0s), 29/33 VUs, 415 complete and 0 interrupted iterations
+assets   [  75% ] 29/30 VUs  15.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m16.0s), 27/33 VUs, 474 complete and 0 interrupted iterations
+assets   [  80% ] 27/30 VUs  16.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m17.0s), 21/33 VUs, 524 complete and 0 interrupted iterations
+assets   [  85% ] 21/30 VUs  17.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m18.0s), 14/33 VUs, 562 complete and 0 interrupted iterations
+assets   [  90% ] 14/30 VUs  18.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m19.0s), 08/33 VUs, 585 complete and 0 interrupted iterations
+assets   [  95% ] 08/30 VUs  19.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+running (0m20.0s), 03/33 VUs, 598 complete and 0 interrupted iterations
+assets   [ 100% ] 03/30 VUs  20.0s/20.0s
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{scenario:assets}
+    ✓ 'p(95)<500' p(95)=1.6ms
+
+    http_req_duration{scenario:wasm}
+    ✓ 'p(95)<5000' p(95)=81.45ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 3582    178.116365/s
+    checks_succeeded...: 100.00% 3582 out of 3582
+    checks_failed......: 0.00%   0 out of 3582
+
+    ✓ assets: status 200
+    ✓ assets: cuerpo no vacío
+    ✓ wasm: status 200
+    ✓ wasm: runtime completo
+
+    CUSTOM
+    cache_bust_ok..................: 100.00% 1785 out of 1785
+
+    HTTP
+    http_req_duration..............: avg=1.14ms   min=380.57µs med=874.82µs max=83.75ms  p(90)=1.38ms   p(95)=1.61ms 
+      { expected_response:true }...: avg=1.14ms   min=380.57µs med=874.82µs max=83.75ms  p(90)=1.38ms   p(95)=1.61ms 
+      { scenario:assets }..........: avg=957.42µs min=380.57µs med=873.79µs max=6.73ms   p(90)=1.37ms   p(95)=1.6ms  
+      { scenario:wasm }............: avg=58.23ms  min=36.28ms  med=58.85ms  max=83.75ms  p(90)=79.16ms  p(95)=81.45ms
+    http_req_failed................: 0.00%   0 out of 1791
+    http_reqs......................: 1791    89.058182/s
+
+    EXECUTION
+    iteration_duration.............: avg=510.87ms min=371.46ms med=510.66ms max=527.86ms p(90)=518.75ms p(95)=520.3ms
+    iterations.....................: 601     29.884962/s
+    vus............................: 3       min=2            max=29
+    vus_max........................: 33      min=33           max=33
+
+    NETWORK
+    data_received..................: 681 MB  34 MB/s
+    data_sent......................: 136 kB  6.7 kB/s
+
+
+
+
+running (0m20.1s), 00/33 VUs, 601 complete and 0 interrupted iterations
+assets ✓ [ 100% ] 00/30 VUs  20s       
+wasm   ✓ [ 100% ] 3 VUs      00.8s/40s  6/6 iters, 2 per VU

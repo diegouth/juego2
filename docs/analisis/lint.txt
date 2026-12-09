@@ -1,0 +1,2 @@
+== gdlint ==
+Success: no problems found

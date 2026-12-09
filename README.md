@@ -255,7 +255,11 @@ docs/
   PRUEBAS-CARGA.md       Reporte de k6
   PLAN-ACT3.md           Planeación ejecutada
   PORTAFOLIO-ACT3.md     Documento formal consolidado
+  Portafolio-Actividad-3.docx/.pdf  Portafolio formal
+  presentacion/          Presentación PPTX/PDF de 16 diapositivas
   RELEASE-v1.0.0.md      Notas de la release
+  NOTAS-v1.0.0.md        Cuerpo para la Release de GitHub
+  PUBLICAR-RELEASE.md    Pasos para publicar el tag y los adjuntos
 ```
 
 ---

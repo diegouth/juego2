@@ -88,6 +88,10 @@ Resultados principales:
 | Auditoría | [`AUDITORIA.md`](AUDITORIA.md) |
 | Notas de release | [`RELEASE-v1.0.0.md`](RELEASE-v1.0.0.md) |
 | Ficha de tienda | [`empaque/ficha-tienda.md`](empaque/ficha-tienda.md) |
+| Este portafolio (DOCX) | [`Portafolio-Actividad-3.docx`](Portafolio-Actividad-3.docx) |
+| Este portafolio (PDF) | [`Portafolio-Actividad-3.pdf`](Portafolio-Actividad-3.pdf) |
+| Presentación (PPTX) | [`presentacion/Actividad-3.pptx`](presentacion/Actividad-3.pptx) |
+| Presentación (PDF) | [`presentacion/Actividad-3.pdf`](presentacion/Actividad-3.pdf) |
 | Video general del equipo | [`video/equipo-v1.0.0.mp4`](video/equipo-v1.0.0.mp4) |
 | Partida completa | [`video/demo-v1.0.0.mp4`](video/demo-v1.0.0.mp4) |
 | Clip individual | [`video/individual-diego.mp4`](video/individual-diego.mp4) |

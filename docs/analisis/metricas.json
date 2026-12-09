@@ -1,0 +1,1264 @@
+{
+  "generated": "2026-12-09 19:04 UTC",
+  "files": [
+    {
+      "file": "scripts/audit_log.gd",
+      "loc": 195,
+      "code": 155,
+      "comments": 13,
+      "blank": 27,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 25,
+          "length": 12,
+          "code_lines": 10,
+          "complexity": 3
+        },
+        {
+          "name": "_new_session_id",
+          "line": 37,
+          "length": 8,
+          "code_lines": 5,
+          "complexity": 1
+        },
+        {
+          "name": "log_event",
+          "line": 45,
+          "length": 14,
+          "code_lines": 12,
+          "complexity": 3
+        },
+        {
+          "name": "_append",
+          "line": 59,
+          "length": 26,
+          "code_lines": 24,
+          "complexity": 3
+        },
+        {
+          "name": "_payload",
+          "line": 85,
+          "length": 27,
+          "code_lines": 25,
+          "complexity": 1
+        },
+        {
+          "name": "_sha256",
+          "line": 112,
+          "length": 8,
+          "code_lines": 5,
+          "complexity": 1
+        },
+        {
+          "name": "verify_chain",
+          "line": 120,
+          "length": 5,
+          "code_lines": 2,
+          "complexity": 1
+        },
+        {
+          "name": "verify_events",
+          "line": 125,
+          "length": 25,
+          "code_lines": 23,
+          "complexity": 5
+        },
+        {
+          "name": "recent",
+          "line": 150,
+          "length": 7,
+          "code_lines": 4,
+          "complexity": 2
+        },
+        {
+          "name": "session_files",
+          "line": 157,
+          "length": 16,
+          "code_lines": 13,
+          "complexity": 6
+        },
+        {
+          "name": "latest_log_path",
+          "line": 173,
+          "length": 8,
+          "code_lines": 5,
+          "complexity": 2
+        },
+        {
+          "name": "read_events",
+          "line": 181,
+          "length": 15,
+          "code_lines": 15,
+          "complexity": 6
+        }
+      ],
+      "function_count": 12,
+      "avg_function_length": 14.2,
+      "max_function_length": 27,
+      "max_function": "_payload",
+      "avg_complexity": 2.8,
+      "max_complexity": 6,
+      "max_complexity_function": "session_files",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Node",
+      "signals": 0,
+      "consts": 4,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/audit_viewer.gd",
+      "loc": 183,
+      "code": 157,
+      "comments": 4,
+      "blank": 22,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 32,
+          "length": 63,
+          "code_lines": 52,
+          "complexity": 1
+        },
+        {
+          "name": "_refresh",
+          "line": 95,
+          "length": 64,
+          "code_lines": 59,
+          "complexity": 12
+        },
+        {
+          "name": "_color_for",
+          "line": 159,
+          "length": 14,
+          "code_lines": 12,
+          "complexity": 2
+        },
+        {
+          "name": "_short_path",
+          "line": 173,
+          "length": 6,
+          "code_lines": 4,
+          "complexity": 2
+        },
+        {
+          "name": "_draw",
+          "line": 179,
+          "length": 5,
+          "code_lines": 5,
+          "complexity": 1
+        }
+      ],
+      "function_count": 5,
+      "avg_function_length": 30.4,
+      "max_function_length": 64,
+      "max_function": "_refresh",
+      "avg_complexity": 3.6,
+      "max_complexity": 12,
+      "max_complexity_function": "_refresh",
+      "max_indent": 6,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Control",
+      "signals": 0,
+      "consts": 1,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/coin.gd",
+      "loc": 47,
+      "code": 33,
+      "comments": 4,
+      "blank": 10,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 14,
+          "length": 12,
+          "code_lines": 10,
+          "complexity": 1
+        },
+        {
+          "name": "_process",
+          "line": 26,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 1
+        },
+        {
+          "name": "_on_body_entered",
+          "line": 31,
+          "length": 9,
+          "code_lines": 7,
+          "complexity": 3
+        },
+        {
+          "name": "_draw",
+          "line": 40,
+          "length": 8,
+          "code_lines": 7,
+          "complexity": 1
+        }
+      ],
+      "function_count": 4,
+      "avg_function_length": 8.5,
+      "max_function_length": 12,
+      "max_function": "_ready",
+      "avg_complexity": 1.5,
+      "max_complexity": 3,
+      "max_complexity_function": "_on_body_entered",
+      "max_indent": 2,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "Coin",
+      "extends": "Area2D",
+      "signals": 0,
+      "consts": 2,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/credits.gd",
+      "loc": 118,
+      "code": 94,
+      "comments": 3,
+      "blank": 21,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 35,
+          "length": 79,
+          "code_lines": 67,
+          "complexity": 1
+        },
+        {
+          "name": "_draw",
+          "line": 114,
+          "length": 5,
+          "code_lines": 4,
+          "complexity": 1
+        }
+      ],
+      "function_count": 2,
+      "avg_function_length": 42.0,
+      "max_function_length": 79,
+      "max_function": "_ready",
+      "avg_complexity": 1.0,
+      "max_complexity": 1,
+      "max_complexity_function": "_ready",
+      "max_indent": 2,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Control",
+      "signals": 0,
+      "consts": 1,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/door.gd",
+      "loc": 57,
+      "code": 44,
+      "comments": 3,
+      "blank": 10,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 10,
+          "length": 13,
+          "code_lines": 11,
+          "complexity": 1
+        },
+        {
+          "name": "_process",
+          "line": 23,
+          "length": 6,
+          "code_lines": 4,
+          "complexity": 2
+        },
+        {
+          "name": "_on_body_entered",
+          "line": 29,
+          "length": 12,
+          "code_lines": 10,
+          "complexity": 7
+        },
+        {
+          "name": "_draw",
+          "line": 41,
+          "length": 17,
+          "code_lines": 16,
+          "complexity": 4
+        }
+      ],
+      "function_count": 4,
+      "avg_function_length": 12.0,
+      "max_function_length": 17,
+      "max_function": "_draw",
+      "avg_complexity": 3.5,
+      "max_complexity": 7,
+      "max_complexity_function": "_on_body_entered",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Area2D",
+      "signals": 0,
+      "consts": 1,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/end_screen.gd",
+      "loc": 85,
+      "code": 71,
+      "comments": 3,
+      "blank": 11,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 6,
+          "length": 71,
+          "code_lines": 61,
+          "complexity": 6
+        },
+        {
+          "name": "_draw",
+          "line": 77,
+          "length": 9,
+          "code_lines": 9,
+          "complexity": 2
+        }
+      ],
+      "function_count": 2,
+      "avg_function_length": 40.0,
+      "max_function_length": 71,
+      "max_function": "_ready",
+      "avg_complexity": 4.0,
+      "max_complexity": 6,
+      "max_complexity_function": "_ready",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Control",
+      "signals": 0,
+      "consts": 0,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/enemy.gd",
+      "loc": 56,
+      "code": 44,
+      "comments": 2,
+      "blank": 10,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 14,
+          "length": 11,
+          "code_lines": 9,
+          "complexity": 1
+        },
+        {
+          "name": "_physics_process",
+          "line": 25,
+          "length": 13,
+          "code_lines": 11,
+          "complexity": 4
+        },
+        {
+          "name": "_is_wall",
+          "line": 38,
+          "length": 13,
+          "code_lines": 11,
+          "complexity": 6
+        },
+        {
+          "name": "_draw",
+          "line": 51,
+          "length": 6,
+          "code_lines": 6,
+          "complexity": 1
+        }
+      ],
+      "function_count": 4,
+      "avg_function_length": 10.8,
+      "max_function_length": 13,
+      "max_function": "_physics_process",
+      "avg_complexity": 3.0,
+      "max_complexity": 6,
+      "max_complexity_function": "_is_wall",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Area2D",
+      "signals": 0,
+      "consts": 3,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/game.gd",
+      "loc": 208,
+      "code": 157,
+      "comments": 15,
+      "blank": 36,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 27,
+          "length": 9,
+          "code_lines": 7,
+          "complexity": 1
+        },
+        {
+          "name": "_process",
+          "line": 36,
+          "length": 6,
+          "code_lines": 3,
+          "complexity": 2
+        },
+        {
+          "name": "_load_map",
+          "line": 42,
+          "length": 12,
+          "code_lines": 10,
+          "complexity": 5
+        },
+        {
+          "name": "_build_level",
+          "line": 54,
+          "length": 42,
+          "code_lines": 37,
+          "complexity": 8
+        },
+        {
+          "name": "_add_wall",
+          "line": 96,
+          "length": 9,
+          "code_lines": 7,
+          "complexity": 1
+        },
+        {
+          "name": "_spawn_player",
+          "line": 105,
+          "length": 6,
+          "code_lines": 4,
+          "complexity": 1
+        },
+        {
+          "name": "_spawn_enemy",
+          "line": 111,
+          "length": 9,
+          "code_lines": 7,
+          "complexity": 1
+        },
+        {
+          "name": "_spawn",
+          "line": 120,
+          "length": 8,
+          "code_lines": 6,
+          "complexity": 1
+        },
+        {
+          "name": "_cell_center",
+          "line": 128,
+          "length": 7,
+          "code_lines": 2,
+          "complexity": 1
+        },
+        {
+          "name": "_draw",
+          "line": 135,
+          "length": 21,
+          "code_lines": 18,
+          "complexity": 5
+        },
+        {
+          "name": "_build_hud",
+          "line": 156,
+          "length": 10,
+          "code_lines": 8,
+          "complexity": 1
+        },
+        {
+          "name": "show_hint",
+          "line": 166,
+          "length": 6,
+          "code_lines": 3,
+          "complexity": 3
+        },
+        {
+          "name": "complete_level",
+          "line": 172,
+          "length": 18,
+          "code_lines": 12,
+          "complexity": 3
+        },
+        {
+          "name": "_input",
+          "line": 190,
+          "length": 15,
+          "code_lines": 13,
+          "complexity": 4
+        },
+        {
+          "name": "_unhandled_input",
+          "line": 205,
+          "length": 4,
+          "code_lines": 4,
+          "complexity": 2
+        }
+      ],
+      "function_count": 15,
+      "avg_function_length": 12.1,
+      "max_function_length": 42,
+      "max_function": "_build_level",
+      "avg_complexity": 2.6,
+      "max_complexity": 8,
+      "max_complexity_function": "_build_level",
+      "max_indent": 5,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Node2D",
+      "signals": 0,
+      "consts": 8,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/game_state.gd",
+      "loc": 171,
+      "code": 123,
+      "comments": 12,
+      "blank": 36,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 31,
+          "length": 10,
+          "code_lines": 5,
+          "complexity": 1
+        },
+        {
+          "name": "_setup_input",
+          "line": 41,
+          "length": 17,
+          "code_lines": 14,
+          "complexity": 4
+        },
+        {
+          "name": "_setup_audio",
+          "line": 58,
+          "length": 19,
+          "code_lines": 17,
+          "complexity": 5
+        },
+        {
+          "name": "_start_music",
+          "line": 77,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 4
+        },
+        {
+          "name": "play_sfx",
+          "line": 82,
+          "length": 7,
+          "code_lines": 4,
+          "complexity": 3
+        },
+        {
+          "name": "reset_run",
+          "line": 89,
+          "length": 14,
+          "code_lines": 10,
+          "complexity": 1
+        },
+        {
+          "name": "add_score",
+          "line": 103,
+          "length": 6,
+          "code_lines": 3,
+          "complexity": 1
+        },
+        {
+          "name": "collect_coin",
+          "line": 109,
+          "length": 7,
+          "code_lines": 4,
+          "complexity": 1
+        },
+        {
+          "name": "commit_record",
+          "line": 116,
+          "length": 9,
+          "code_lines": 7,
+          "complexity": 2
+        },
+        {
+          "name": "_load_record",
+          "line": 125,
+          "length": 6,
+          "code_lines": 4,
+          "complexity": 2
+        },
+        {
+          "name": "_save_record",
+          "line": 131,
+          "length": 7,
+          "code_lines": 4,
+          "complexity": 1
+        },
+        {
+          "name": "damage",
+          "line": 138,
+          "length": 10,
+          "code_lines": 8,
+          "complexity": 2
+        },
+        {
+          "name": "collect_key",
+          "line": 148,
+          "length": 10,
+          "code_lines": 8,
+          "complexity": 2
+        },
+        {
+          "name": "advance_level",
+          "line": 158,
+          "length": 8,
+          "code_lines": 6,
+          "complexity": 1
+        },
+        {
+          "name": "level_count",
+          "line": 166,
+          "length": 4,
+          "code_lines": 2,
+          "complexity": 1
+        },
+        {
+          "name": "is_last_level",
+          "line": 170,
+          "length": 2,
+          "code_lines": 2,
+          "complexity": 1
+        }
+      ],
+      "function_count": 16,
+      "avg_function_length": 8.8,
+      "max_function_length": 19,
+      "max_function": "_setup_audio",
+      "avg_complexity": 2.0,
+      "max_complexity": 5,
+      "max_complexity_function": "_setup_audio",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Node",
+      "signals": 3,
+      "consts": 7,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/hud.gd",
+      "loc": 96,
+      "code": 75,
+      "comments": 6,
+      "blank": 15,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 13,
+          "length": 34,
+          "code_lines": 28,
+          "complexity": 1
+        },
+        {
+          "name": "_on_score_changed",
+          "line": 47,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 2
+        },
+        {
+          "name": "show_hint",
+          "line": 52,
+          "length": 6,
+          "code_lines": 4,
+          "complexity": 1
+        },
+        {
+          "name": "_process",
+          "line": 58,
+          "length": 12,
+          "code_lines": 10,
+          "complexity": 4
+        },
+        {
+          "name": "_draw",
+          "line": 70,
+          "length": 27,
+          "code_lines": 23,
+          "complexity": 6
+        }
+      ],
+      "function_count": 5,
+      "avg_function_length": 16.8,
+      "max_function_length": 34,
+      "max_function": "_ready",
+      "avg_complexity": 2.8,
+      "max_complexity": 6,
+      "max_complexity_function": "_draw",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Control",
+      "signals": 0,
+      "consts": 0,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/key_item.gd",
+      "loc": 39,
+      "code": 28,
+      "comments": 1,
+      "blank": 10,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 10,
+          "length": 12,
+          "code_lines": 10,
+          "complexity": 1
+        },
+        {
+          "name": "_process",
+          "line": 22,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 1
+        },
+        {
+          "name": "_on_body_entered",
+          "line": 27,
+          "length": 9,
+          "code_lines": 7,
+          "complexity": 3
+        },
+        {
+          "name": "_draw",
+          "line": 36,
+          "length": 4,
+          "code_lines": 4,
+          "complexity": 1
+        }
+      ],
+      "function_count": 4,
+      "avg_function_length": 7.5,
+      "max_function_length": 12,
+      "max_function": "_ready",
+      "avg_complexity": 1.5,
+      "max_complexity": 3,
+      "max_complexity_function": "_on_body_entered",
+      "max_indent": 2,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Area2D",
+      "signals": 0,
+      "consts": 1,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/main_menu.gd",
+      "loc": 87,
+      "code": 66,
+      "comments": 2,
+      "blank": 19,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 7,
+          "length": 63,
+          "code_lines": 51,
+          "complexity": 2
+        },
+        {
+          "name": "_process",
+          "line": 70,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 1
+        },
+        {
+          "name": "_on_play",
+          "line": 75,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 1
+        },
+        {
+          "name": "_draw",
+          "line": 80,
+          "length": 8,
+          "code_lines": 7,
+          "complexity": 3
+        }
+      ],
+      "function_count": 4,
+      "avg_function_length": 20.2,
+      "max_function_length": 63,
+      "max_function": "_ready",
+      "avg_complexity": 1.8,
+      "max_complexity": 3,
+      "max_complexity_function": "_draw",
+      "max_indent": 2,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Control",
+      "signals": 0,
+      "consts": 0,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/player.gd",
+      "loc": 69,
+      "code": 53,
+      "comments": 5,
+      "blank": 11,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 20,
+          "length": 12,
+          "code_lines": 10,
+          "complexity": 1
+        },
+        {
+          "name": "_physics_process",
+          "line": 32,
+          "length": 14,
+          "code_lines": 11,
+          "complexity": 4
+        },
+        {
+          "name": "take_hit",
+          "line": 46,
+          "length": 14,
+          "code_lines": 12,
+          "complexity": 4
+        },
+        {
+          "name": "_draw",
+          "line": 60,
+          "length": 10,
+          "code_lines": 9,
+          "complexity": 3
+        }
+      ],
+      "function_count": 4,
+      "avg_function_length": 12.5,
+      "max_function_length": 14,
+      "max_function": "_physics_process",
+      "avg_complexity": 3.0,
+      "max_complexity": 4,
+      "max_complexity_function": "_physics_process",
+      "max_indent": 2,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "Player",
+      "extends": "CharacterBody2D",
+      "signals": 0,
+      "consts": 3,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/spike.gd",
+      "loc": 37,
+      "code": 29,
+      "comments": 1,
+      "blank": 7,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 7,
+          "length": 13,
+          "code_lines": 11,
+          "complexity": 1
+        },
+        {
+          "name": "_on_body_entered",
+          "line": 20,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 2
+        },
+        {
+          "name": "_draw",
+          "line": 25,
+          "length": 13,
+          "code_lines": 13,
+          "complexity": 2
+        }
+      ],
+      "function_count": 3,
+      "avg_function_length": 10.3,
+      "max_function_length": 13,
+      "max_function": "_ready",
+      "avg_complexity": 1.7,
+      "max_complexity": 2,
+      "max_complexity_function": "_on_body_entered",
+      "max_indent": 4,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Area2D",
+      "signals": 0,
+      "consts": 0,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "scripts/ui_kit.gd",
+      "loc": 79,
+      "code": 64,
+      "comments": 4,
+      "blank": 11,
+      "functions": [
+        {
+          "name": "label",
+          "line": 14,
+          "length": 11,
+          "code_lines": 9,
+          "complexity": 1
+        },
+        {
+          "name": "button",
+          "line": 25,
+          "length": 17,
+          "code_lines": 15,
+          "complexity": 1
+        },
+        {
+          "name": "_box",
+          "line": 42,
+          "length": 14,
+          "code_lines": 11,
+          "complexity": 1
+        },
+        {
+          "name": "draw_heart",
+          "line": 56,
+          "length": 15,
+          "code_lines": 12,
+          "complexity": 2
+        },
+        {
+          "name": "draw_key",
+          "line": 71,
+          "length": 9,
+          "code_lines": 9,
+          "complexity": 1
+        }
+      ],
+      "function_count": 5,
+      "avg_function_length": 13.2,
+      "max_function_length": 17,
+      "max_function": "button",
+      "avg_complexity": 1.2,
+      "max_complexity": 2,
+      "max_complexity_function": "draw_heart",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "UiKit",
+      "extends": "RefCounted",
+      "signals": 0,
+      "consts": 6,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "tests/audit_demo.gd",
+      "loc": 36,
+      "code": 28,
+      "comments": 3,
+      "blank": 5,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 7,
+          "length": 30,
+          "code_lines": 27,
+          "complexity": 4
+        }
+      ],
+      "function_count": 1,
+      "avg_function_length": 30.0,
+      "max_function_length": 30,
+      "max_function": "_ready",
+      "avg_complexity": 4.0,
+      "max_complexity": 4,
+      "max_complexity_function": "_ready",
+      "max_indent": 4,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Node",
+      "signals": 0,
+      "consts": 0,
+      "prints": 2,
+      "todos": 0
+    },
+    {
+      "file": "tests/demo.gd",
+      "loc": 146,
+      "code": 123,
+      "comments": 4,
+      "blank": 19,
+      "functions": [
+        {
+          "name": "_process",
+          "line": 17,
+          "length": 19,
+          "code_lines": 17,
+          "complexity": 5
+        },
+        {
+          "name": "_go_play",
+          "line": 36,
+          "length": 8,
+          "code_lines": 6,
+          "complexity": 1
+        },
+        {
+          "name": "_play",
+          "line": 44,
+          "length": 39,
+          "code_lines": 36,
+          "complexity": 15
+        },
+        {
+          "name": "_recompute",
+          "line": 83,
+          "length": 21,
+          "code_lines": 19,
+          "complexity": 6
+        },
+        {
+          "name": "_first",
+          "line": 104,
+          "length": 7,
+          "code_lines": 5,
+          "complexity": 3
+        },
+        {
+          "name": "_cell",
+          "line": 111,
+          "length": 4,
+          "code_lines": 2,
+          "complexity": 1
+        },
+        {
+          "name": "_center",
+          "line": 115,
+          "length": 5,
+          "code_lines": 2,
+          "complexity": 1
+        },
+        {
+          "name": "_bfs",
+          "line": 120,
+          "length": 27,
+          "code_lines": 27,
+          "complexity": 13
+        }
+      ],
+      "function_count": 8,
+      "avg_function_length": 16.2,
+      "max_function_length": 39,
+      "max_function": "_play",
+      "avg_complexity": 5.6,
+      "max_complexity": 15,
+      "max_complexity_function": "_play",
+      "max_indent": 4,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Node",
+      "signals": 0,
+      "consts": 1,
+      "prints": 0,
+      "todos": 0
+    },
+    {
+      "file": "tests/e2e.gd",
+      "loc": 133,
+      "code": 101,
+      "comments": 9,
+      "blank": 23,
+      "functions": [
+        {
+          "name": "check",
+          "line": 9,
+          "length": 6,
+          "code_lines": 4,
+          "complexity": 3
+        },
+        {
+          "name": "_ready",
+          "line": 15,
+          "length": 88,
+          "code_lines": 74,
+          "complexity": 5
+        },
+        {
+          "name": "_has_event",
+          "line": 103,
+          "length": 7,
+          "code_lines": 5,
+          "complexity": 3
+        },
+        {
+          "name": "map_has",
+          "line": 110,
+          "length": 6,
+          "code_lines": 2,
+          "complexity": 1
+        },
+        {
+          "name": "count_nodes",
+          "line": 116,
+          "length": 8,
+          "code_lines": 6,
+          "complexity": 3
+        },
+        {
+          "name": "first_node",
+          "line": 124,
+          "length": 7,
+          "code_lines": 5,
+          "complexity": 3
+        },
+        {
+          "name": "_uses_script",
+          "line": 131,
+          "length": 3,
+          "code_lines": 3,
+          "complexity": 2
+        }
+      ],
+      "function_count": 7,
+      "avg_function_length": 17.9,
+      "max_function_length": 88,
+      "max_function": "_ready",
+      "avg_complexity": 2.9,
+      "max_complexity": 5,
+      "max_complexity_function": "_ready",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Node",
+      "signals": 0,
+      "consts": 0,
+      "prints": 3,
+      "todos": 0
+    },
+    {
+      "file": "tests/shots.gd",
+      "loc": 99,
+      "code": 72,
+      "comments": 5,
+      "blank": 22,
+      "functions": [
+        {
+          "name": "_ready",
+          "line": 10,
+          "length": 33,
+          "code_lines": 22,
+          "complexity": 7
+        },
+        {
+          "name": "_want",
+          "line": 43,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 2
+        },
+        {
+          "name": "_frames",
+          "line": 48,
+          "length": 5,
+          "code_lines": 3,
+          "complexity": 2
+        },
+        {
+          "name": "_new_viewport",
+          "line": 53,
+          "length": 8,
+          "code_lines": 6,
+          "complexity": 1
+        },
+        {
+          "name": "_shot",
+          "line": 61,
+          "length": 10,
+          "code_lines": 8,
+          "complexity": 1
+        },
+        {
+          "name": "_game_shot",
+          "line": 71,
+          "length": 24,
+          "code_lines": 22,
+          "complexity": 6
+        },
+        {
+          "name": "_save",
+          "line": 95,
+          "length": 5,
+          "code_lines": 5,
+          "complexity": 1
+        }
+      ],
+      "function_count": 7,
+      "avg_function_length": 12.9,
+      "max_function_length": 33,
+      "max_function": "_ready",
+      "avg_complexity": 2.9,
+      "max_complexity": 7,
+      "max_complexity_function": "_ready",
+      "max_indent": 3,
+      "long_lines": 0,
+      "trailing_spaces": 0,
+      "class_name": "",
+      "extends": "Node",
+      "signals": 0,
+      "consts": 1,
+      "prints": 2,
+      "todos": 0
+    }
+  ]
+}

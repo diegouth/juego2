@@ -1,7 +1,7 @@
 extends Node
 ## Bot de demostración: juega solo para grabar el video de evidencia.
 ## Se activa como autoload temporal (tools/record_video.sh) y recorre:
-## menú -> nivel 1 (llave, un pincho, puerta) -> nivel 2 (llave, puerta) -> fin.
+## menú -> créditos -> nivel 1 (llave, un pincho, puerta) -> nivel 2 -> fin.
 
 const TILE := 16.0
 
@@ -18,13 +18,18 @@ func _process(delta: float) -> void:
 	t += delta
 	match state:
 		"menu":
-			if t > 2.0:
+			if t > 1.8:
+				state = "credits"
+				t = 0.0
+				get_tree().change_scene_to_file("res://scenes/credits.tscn")
+		"credits":
+			if t > 4.0:
 				GameState.reset_run()
 				_go_play("res://scenes/game.tscn")
 		"play":
 			_play(delta)
 		"end":
-			if t > 3.5:
+			if t > 4.0:
 				get_tree().quit()
 
 

@@ -1,11 +1,12 @@
 extends Control
-## Menú principal: título, botones Jugar / Créditos / Salir y pie de versión.
+## Menú principal: título, botones Jugar / Créditos / Registro / Salir.
 
 var _t := 0.0
 
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	AuditLog.log_event("menu_opened", "v%s" % GameState.VERSION)
 	var title := UiKit.label("LA LLAVE", 24, UiKit.GOLD)
 	title.position = Vector2(0, 54)
 	title.size = Vector2(640, 30)
@@ -22,7 +23,7 @@ func _ready() -> void:
 	add_child(tagline)
 
 	var box := VBoxContainer.new()
-	box.position = Vector2(235, 160)
+	box.position = Vector2(235, 158)
 	box.custom_minimum_size = Vector2(170, 0)
 	box.add_theme_constant_override("separation", 8)
 	add_child(box)
@@ -32,8 +33,16 @@ func _ready() -> void:
 	box.add_child(play)
 
 	var credits := UiKit.button("CRÉDITOS")
-	credits.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/credits.tscn"))
+	credits.pressed.connect(
+		func() -> void: get_tree().change_scene_to_file("res://scenes/credits.tscn")
+	)
 	box.add_child(credits)
+
+	var audit := UiKit.button("REGISTRO")
+	audit.pressed.connect(
+		func() -> void: get_tree().change_scene_to_file("res://scenes/audit.tscn")
+	)
+	box.add_child(audit)
 
 	var quit := UiKit.button("SALIR")
 	quit.pressed.connect(func() -> void: get_tree().quit())
@@ -41,7 +50,18 @@ func _ready() -> void:
 
 	play.grab_focus()
 
-	var footer := UiKit.label("v0.2-ALPHA  ·  GODOT 4", 6, Color("5f677f"))
+	var record := UiKit.label(
+		"RECORD %04d" % GameState.best_score,
+		6,
+		UiKit.GOLD if GameState.best_score > 0 else Color("5f677f")
+	)
+	record.position = Vector2(0, 144)
+	record.size = Vector2(640, 12)
+	add_child(record)
+
+	var footer := UiKit.label(
+		"v%s  ·  GODOT 4  ·  APK / WEB" % GameState.VERSION, 6, Color("5f677f")
+	)
 	footer.position = Vector2(0, 336)
 	footer.size = Vector2(640, 12)
 	add_child(footer)

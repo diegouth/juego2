@@ -13,6 +13,9 @@ build/
 *.pck
 *.zip
 
+# Importaciones de imágenes solo documentales (no se usan en el juego)
+docs/**/*.import
+
 # Sistema / editores
 .DS_Store
 *.swp
@@ -21,3 +24,7 @@ build/
 
 # Temporales de audio
 *.wav
+
+# Python
+__pycache__/
+*.pyc

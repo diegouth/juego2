@@ -1,9 +1,18 @@
-# 🔑 La Llave del Laberinto — `v0.2-alpha`
+# 🔑 La Llave del Laberinto — `v1.0.0`
 
-Prototipo jugable 2D hecho con **Godot 4** para la materia de desarrollo de
-videojuegos. Recorres dos laberintos, esquivas pinchos y enemigos, recoges la
-llave de cada nivel y cruzas la puerta para avanzar. Tienes **3 corazones**:
-si los pierdes, *Game Over*.
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-f2c14e)](https://github.com/diegouth/juego2/releases/tag/v1.0.0)
+[![Descargar APK](https://img.shields.io/badge/descargar-APK%20Android-brightgreen)](https://github.com/diegouth/juego2/releases/download/v1.0.0/llave-del-laberinto-v1.0.0.apk)
+[![Versión web](https://img.shields.io/badge/descargar-versi%C3%B3n%20web-blue)](https://github.com/diegouth/juego2/releases/download/v1.0.0/llave-del-laberinto-v1.0.0-web.zip)
+[![Pruebas](https://img.shields.io/badge/pruebas-21%2F21-success)](docs/PRUEBAS-BETA.md)
+[![Licencia](https://img.shields.io/badge/licencia-MIT-informational)](LICENSE)
+
+Juego 2D de laberintos en vista cenital hecho con **Godot 4**. Recorres dos
+niveles, esquivas pinchos y enemigos, recoges monedas y buscas la llave para
+cruzar la puerta. Tienes **3 corazones** y un récord que se guarda en el
+dispositivo. Esta es la **entrega final de la Actividad 3: Liberación y
+Distribución**.
+
+![Portada](docs/empaque/portada-1280x720.png)
 
 | Menú | Nivel 1 |
 |---|---|
@@ -13,168 +22,258 @@ si los pierdes, *Game Over*.
 |---|---|
 | ![Nivel 2](docs/screenshots/03-nivel-2.png) | ![Game Over](docs/screenshots/04-game-over.png) |
 
-![Pantalla de créditos](docs/screenshots/05-creditos.png)
+| Créditos con foto | Visor de auditoría |
+|---|---|
+| ![Créditos](docs/screenshots/05-creditos.png) | ![Auditoría](docs/screenshots/06-auditoria.png) |
 
 ---
 
-[![Descargar APK](https://img.shields.io/badge/descargar-APK%20Android-brightgreen)](https://github.com/diegouth/juego2/releases/download/v0.2-alpha/llave-del-laberinto-v0.2-alpha.apk)
+## ⬇️ Descargar, instalar y jugar
 
-Vídeo de demostración: [`docs/video/demo.mp4`](docs/video/demo.mp4) (3:45, 4,9 MB).
+### Android (formato principal)
 
-## 👥 Integrantes
-
-| Integrante | Rol | PRs |
-|---|---|---|
-| **Diego Alejandro Franco Partida** | Programación, diseño de niveles, arte, audio y pruebas | [PR #1](../../pull/1) · [PR #2](../../pull/2) · [PR #3](../../pull/3) |
-
-> Equipo de una persona: cada integrante abre sus ramas `feature/...`, las
-> revisa y las fusiona a `main` con un Pull Request (ver
-> [Flujo de trabajo](#-flujo-de-trabajo-y-pull-requests)).
-
----
-
-## ⬇️ Descargar y ejecutar
-
-### Android (recomendado, es el formato entregado)
-
-1. Entra a la sección **[Releases](../../releases)** del repositorio y descarga
-   `llave-del-laberinto-v0.2-alpha.apk`.
-2. En el teléfono, abre el archivo descargado. Si Android pregunta, permite
-   **“Instalar apps de origen desconocido”** para la app de archivos o el
-   navegador (es normal: el APK está firmado con una clave de depuración, no
-   viene de Play Store).
+1. Descarga **`llave-del-laberinto-v1.0.0.apk`** desde la
+   [Release `v1.0.0`](https://github.com/diegouth/juego2/releases/tag/v1.0.0).
+2. Abre el archivo en el teléfono. Android pedirá permitir **“Instalar apps de
+   origen desconocido”** para el navegador o el gestor de archivos (es normal:
+   el APK está firmado con una clave de depuración, no viene de Play Store).
 3. Toca **Instalar** y abre **Llave del Laberinto**.
-4. Requisitos: **Android 6.0 o superior** (API 23+), arquitectura
-   `arm64-v8a` (cualquier teléfono moderno) o `x86_64` (emulador).
-
-### PC, desde el código (sin instalar nada compilado)
+4. Requisitos: **Android 7.0 o superior (API 24+)**, arquitectura
+   `arm64-v8a` (cualquier teléfono moderno) o `x86_64` (emulador), ~60 MB
+   libres. No pide permisos ni conexión.
 
 ```bash
-git clone <URL-del-repositorio>
-cd juego2
-godot --path .            # o abre project.godot desde el editor de Godot 4.x
+# Alternativa con el teléfono conectado por USB y depuración activada
+adb install -r build/llave-del-laberinto-v1.0.0.apk
 ```
 
-### Con `adb` (si tienes el teléfono conectado por USB)
+### Versión web (sin instalar nada)
+
+1. Descarga **`llave-del-laberinto-v1.0.0-web.zip`** desde la Release y
+   descomprímelo.
+2. Sírvelo con cabeceras `COOP`/`COEP` (el runtime de Godot usa hilos y
+   `SharedArrayBuffer`):
 
 ```bash
-adb install -r build/llave-del-laberinto-v0.2-alpha.apk
+./tools/serve_web.sh      # http://localhost:8060/
+```
+
+También puedes subir la carpeta a itch.io como proyecto HTML. No abras
+`index.html` con doble clic: el navegador bloqueará `SharedArrayBuffer`.
+
+### PC, desde el código
+
+```bash
+git clone https://github.com/diegouth/juego2.git
+cd juego2
+godot --path .            # Godot 4.7.x (o abre project.godot en el editor)
 ```
 
 ---
 
-## 🕹️ Controles
+## 🕹️ Controles y reglas
 
 | Acción | Teclado | Táctil (Android) |
 |---|---|---|
-| Mover | Flechas o `WASD` | Arrastra el dedo en cualquier parte de la pantalla (joystick virtual) |
+| Mover | Flechas o `WASD` | Arrastra el dedo en cualquier parte (joystick virtual) |
 | Recoger llave / abrir puerta | Automático al tocarlos | Automático al tocarlos |
 | Volver al menú | `Esc` | — |
 
-La puerta permanece **cerrada** hasta recoger la llave del nivel; al tocarla
-con la llave avanzas de escena. Los **pinchos** y los **enemigos** quitan un
-corazón y te devuelven al inicio del nivel, con 1,2 s de invulnerabilidad.
+- La puerta permanece **cerrada** hasta recoger la llave del nivel.
+- **Pinchos** y **enemigos** quitan un corazón, te devuelven al inicio y dan
+  1,2 s de invulnerabilidad.
+- Con **0 corazones** termina la partida (*Game Over*).
+
+### Puntaje
+
+| Acción | Puntos |
+|---|---:|
+| Recoger una moneda | +10 |
+| Recoger la llave | +50 |
+| Cruzar la puerta | +100 |
+
+Una partida completa de los dos niveles vale **460 puntos**. El récord se
+guarda en `user://record.cfg` y aparece en el menú y en la pantalla de fin.
 
 ---
 
-## 🧩 Lo que ya funciona (Fase 1)
+## 🆕 Novedades de `v1.0.0` (desde `v0.3-beta`)
 
-- [x] Menú principal con **Jugar / Créditos / Salir**
-- [x] Movimiento del personaje en 8 direcciones (teclado y táctil)
-- [x] Recolección de la **llave** y **puerta** que cambia de escena (2 niveles)
-- [x] **Obstáculos**: pinchos fijos y enemigos que patrullan (rebotan en muros)
-- [x] **Sistema de daño y vidas** con 3 corazones, invulnerabilidad y reaparición
-- [x] **Game Over** con *Reintentar* (vuelve al nivel 1) y *Menú*
-- [x] Pantalla de **créditos** con atribución de motor, fuente, arte y audio
-- [x] Audio: música de fondo en bucle y efectos (llave, daño, puerta, game over)
-- [x] Diseño de niveles en archivos de texto (`levels/*.txt`)
+- **Liberación y distribución:** APK firmado `1.0.0` (`versionCode 3`) y build
+  web con instrucciones de instalación.
+- **Créditos con foto y nombre** del integrante, versión y licencias.
+- **Trazabilidad y auditoría:** bitácora JSONL con cadena de hashes SHA-256,
+  visor dentro del juego (`Menú → Registro`), base SQLite y tablero HTML.
+- **Análisis estático:** `gdlint`/`gdformat` limpios y métricas propias
+  (`docs/ANALISIS-ESTATICO.md`).
+- **Pruebas de carga:** escenario k6 para la web (`docs/PRUEBAS-CARGA.md`).
+- **Suite e2e ampliada:** 21 comprobaciones (antes 15), incluidas las de
+  integridad de la bitácora.
+- **Empaque:** portada, banner, icono 512×512 y ficha de tienda
+  (`docs/empaque/`).
+- **Módulos SDD:** specs M1–M4 con criterios de aceptación y trazabilidad
+  (`docs/sdd/`).
+
+Detalle completo en [`docs/RELEASE-v1.0.0.md`](docs/RELEASE-v1.0.0.md).
 
 ---
 
-## 🛠️ Cómo compilar el APK
+## 🧾 Trazabilidad y auditoría
 
-Requisitos: Godot 4.7.x con las *export templates*, JDK 17 y Android SDK
+Cada partida deja una sesión en `user://audit/session-*.jsonl`. Cada evento
+lleva `seq`, hora, nivel, puntos, vidas, `prev` y `hash`:
+
+```
+hash_i = SHA256(seq|ts|session|event|level|score|hearts|detail|prev)
+```
+
+Si alguien altera o borra un evento, la cadena deja de verificar. El visor del
+juego lo muestra, y la herramienta de escritorio lo comprueba e importa a
+SQLite:
+
+```bash
+python3 tools/audit_db.py --verify   # cadena verificada
+python3 tools/audit_db.py            # SQLite + visor HTML
+xdg-open docs/auditoria/visor.html
+```
+
+| Artefacto | Ruta |
+|---|---|
+| Visor en el juego | `scenes/audit.tscn` (Menú → Registro) |
+| Logs de sesión | `docs/auditoria/logs/*.jsonl` |
+| Base SQLite | `docs/auditoria/auditoria.db` |
+| Tablero HTML | `docs/auditoria/visor.html` |
+| Documentación | [`docs/AUDITORIA.md`](docs/AUDITORIA.md) |
+
+![Tablero de auditoría](docs/auditoria/visor.png)
+
+---
+
+## 🧩 Módulos bajo SDD y Pull Requests
+
+El proyecto se desarrolló con **Spec-Driven Development**: cada módulo tiene
+spec, plan, tareas y evidencia. Ver [`docs/sdd/`](docs/sdd/).
+
+| Módulo | Spec | Código | Evidencia |
+|---|---|---|---|
+| M1 Núcleo jugable | [`M1`](docs/sdd/M1-nucleo-jugable.spec.md) | `game.gd`, `player.gd`, `door.gd`… | 15 casos e2e |
+| M2 Puntaje y récord | [`M2`](docs/sdd/M2-puntaje.spec.md) | `coin.gd`, `game_state.gd`, `hud.gd` | e2e + manual |
+| M3 Auditoría | [`M3`](docs/sdd/M3-auditoria.spec.md) | `audit_log.gd`, `audit_viewer.gd`, `audit_db.py` | 6 casos e2e + SQLite |
+| M4 Distribución | [`M4`](docs/sdd/M4-distribucion.spec.md) | `export_presets.cfg`, `tools/*.sh` | APK + web + k6 |
+
+| PR | Rama | Contenido |
+|---|---|---|
+| [PR #1](../../pull/1) | `feature/nucleo-jugable` | Menú, jugador, nivel 1, llave, puerta, pinchos, enemigos, vidas y HUD |
+| [PR #2](../../pull/2) | `feature/creditos-y-release` | Créditos, audio, pruebas e2e, export Android y README |
+| [PR #3](../../pull/3) | `feature/video-y-reporte` | Video de demostración y reporte |
+| [PR #4](../../pull/4) | `fix/readme-enlaces` | Enlaces de descarga y nombres del equipo |
+| [PR #5](../../pull/5) | `feature/puntaje-y-monedas` | Monedas, puntaje, récord, manual y pruebas de beta |
+| [PR #6](../../pull/6) | `feature/actividad-3-liberacion` | SDD, auditoría, análisis estático, k6, empaque y release `v1.0.0` |
+
+> Equipo de una persona: cada integrante abre su rama `feature/...`, la revisa
+> y la fusiona a `main` con `--no-ff` para conservar el historial.
+
+---
+
+## 🧪 Calidad
+
+```bash
+GODOT=/ruta/a/godot ./tools/test.sh          # 21/21 comprobaciones e2e
+GDLINT=/ruta/a/gdlint GDFORMAT=/ruta/a/gdformat \
+  ./tools/static_analysis.sh                 # lint + formato + métricas
+k6 run tests/load/k6-web.js                  # carga de la versión web
+```
+
+| Prueba | Resultado | Reporte |
+|---|---|---|
+| e2e de mecánicas + auditoría | **21/21 PASS** | [`docs/PRUEBAS-BETA.md`](docs/PRUEBAS-BETA.md) |
+| `gdlint` / `gdformat` | 0 problemas / 0 cambios pendientes | [`docs/ANALISIS-ESTATICO.md`](docs/ANALISIS-ESTATICO.md) |
+| Carga web (k6) | 33 VUs · 0 % errores · p95 assets 1,6 ms | [`docs/PRUEBAS-CARGA.md`](docs/PRUEBAS-CARGA.md) |
+| Integridad de auditoría | 4 sesiones · 43 eventos · cadena OK | [`docs/AUDITORIA.md`](docs/AUDITORIA.md) |
+| Firma del APK | v2/v3 válida, `versionName 1.0.0` | `apksigner verify` |
+
+---
+
+## 🛠️ Compilar el APK y la web
+
+Requisitos: **Godot 4.7.x** con *export templates*, **JDK 17** y **Android SDK**
 (`build-tools`, `platforms;android-35`, `platform-tools`).
 
 ```bash
-export JAVA_HOME=/ruta/al/jdk17     # Godot lo toma de sus ajustes de editor
-./tools/build_apk.sh                # genera build/llave-del-laberinto-v0.2-alpha.apk
+export JAVA_HOME=/ruta/al/jdk17
+./tools/build_apk.sh                 # build/llave-del-laberinto-v1.0.0.apk
+./tools/build_web.sh                 # build/web/
+cd build/web && zip -r ../llave-del-laberinto-v1.0.0-web.zip .
 ```
 
 En Godot: *Editor → Ajustes del editor → Exportar → Android* (`Android SDK
-Path`, `Java SDK Path`, `Debug Keystore`) y luego
-*Proyecto → Exportar → Android → Exportar proyecto*.
-
-Los niveles (`levels/*.txt`) se incluyen en el paquete mediante el filtro
-`include_filter="levels/*.txt, assets/fonts/OFL.txt"` del preset.
+Path`, `Java SDK Path`, `Debug Keystore`) y luego *Proyecto → Exportar*.
 
 ---
 
-## 🧪 Pruebas
+## 🎬 Evidencias audiovisuales
 
-```bash
-./tools/test.sh
-```
+| Evidencia | Archivo | Duración |
+|---|---|---:|
+| Video general del equipo (portada + créditos con foto + partida + cierre) | [`docs/video/equipo-v1.0.0.mp4`](docs/video/equipo-v1.0.0.mp4) | 2:23 |
+| Partida completa (menú → créditos → nivel 1 → nivel 2 → fin) | [`docs/video/demo-v1.0.0.mp4`](docs/video/demo-v1.0.0.mp4) | 2:13 |
+| Clip individual del integrante jugando (con iniciales) | [`docs/video/individual-diego.mp4`](docs/video/individual-diego.mp4) | 0:50 |
 
-Ejecuta `tests/e2e.tscn` en modo headless y comprueba, sin abrir ventana:
-instanciación del nivel, corazones iniciales, presencia de llave/puerta/pinchos,
-recogida de la llave, daño del pincho, reaparición en el inicio y avance de
-nivel al cruzar la puerta con llave.
+Los videos se graban con `tools/record_video.sh` y se componen con
+`tools/make_team_video.sh`.
 
 ---
 
 ## 🗂️ Estructura del repositorio
 
 ```
-project.godot           Configuración del proyecto (escena inicial, autoload, ventana)
-export_presets.cfg      Preset de exportación Android (firmado con clave de debug)
-scenes/                 Escenas raíz: menú, juego, fin de partida, créditos, jugador
+project.godot            Configuración (versión 1.0.0, autoloads AuditLog/GameState)
+export_presets.cfg       Presets Android (1.0.0) y Web
+scenes/                  Menú, juego, fin, créditos y auditoría
 scripts/
-  game_state.gd         Autoload: corazones, llave, nivel, entrada y audio
-  game.gd               Construye el nivel desde el mapa ASCII, HUD y táctil
-  player.gd             Movimiento, daño e invulnerabilidad
-  spike.gd / enemy.gd   Obstáculos que quitan corazones
-  key_item.gd / door.gd Llave y puerta (cambio de escena)
-  hud.gd                Corazones, llave, nivel, avisos y joystick
-  ui_kit.gd             Fuente, botones y dibujo de iconos compartidos
-  main_menu.gd / end_screen.gd / credits.gd
-levels/level_1.txt      Mapas ASCII (# muro, . suelo, P inicio, K llave, D puerta,
-level_2.txt                             ^ pincho, E enemigo)
-assets/fonts/           Press Start 2P + licencia OFL
-assets/audio/           Música y efectos generados con tools/gen_audio.py
-tests/                  Prueba e2e headless y generador de capturas
-tools/                  gen_audio.py, build_apk.sh, test.sh
-docs/screenshots/       Capturas usadas en este README
+  audit_log.gd           Bitácora JSONL + cadena SHA-256 (autoload)
+  audit_viewer.gd        Visor de trazabilidad en el juego
+  game_state.gd          Estado, puntaje, vidas, récord, entrada y audio
+  game.gd                Nivel ASCII, HUD y cambio de escena
+  player.gd / door.gd / key_item.gd / coin.gd / spike.gd / enemy.gd
+  hud.gd / ui_kit.gd / main_menu.gd / end_screen.gd / credits.gd
+levels/                  Mapas ASCII (level_1.txt, level_2.txt)
+assets/                  Fuente OFL, audio, foto del integrante
+tests/                   e2e, fixture de auditoría, capturas, bot y k6
+tools/                   build, serve, test, análisis, auditoría, videos, reportes
+docs/
+  sdd/                   Specs M1–M4
+  auditoria/             JSONL, SQLite, visor HTML y captura
+  analisis/              gdlint, gdformat y métricas
+  pruebas-carga/         Salida y resumen de k6
+  empaque/               Portada, banner, icono y ficha de tienda
+  screenshots/           Capturas del README
+  video/                 Videos de evidencia
+  MANUAL.md              Manual de usuario
+  AUDITORIA.md           Modelo y consultas de auditoría
+  ANALISIS-ESTATICO.md   Reporte de análisis estático
+  PRUEBAS-CARGA.md       Reporte de k6
+  PLAN-ACT3.md           Planeación ejecutada
+  PORTAFOLIO-ACT3.md     Documento formal consolidado
+  RELEASE-v1.0.0.md      Notas de la release
 ```
 
 ---
 
-## 🌿 Flujo de trabajo y Pull Requests
+## 👥 Equipo y créditos
 
-- `main` siempre jugable; cada aportación entra por una rama `feature/...`.
-- Cada PR: revisión propia, descripción de lo que añade y merge con
-  `--no-ff` para conservar el historial.
-- PRs de esta entrega:
-
-| PR | Rama | Contenido |
+| Integrante | Rol | PRs |
 |---|---|---|
-| [PR #1](../../pull/1) | `feature/nucleo-jugable` | Menú, jugador, nivel 1, llave, puerta, cambio de escena, pinchos, enemigos, corazones, HUD, Game Over |
-| [PR #2](../../pull/2) | `feature/creditos-y-release` | Créditos, audio, pruebas e2e, export Android, README y capturas |
-| [PR #3](../../pull/3) | `feature/video-y-reporte` | Bot de demostración, vídeo MP4, capturas corregidas y reporte final |
+| **Diego Alejandro Franco Partida** | Programación, diseño de niveles, arte, audio, auditoría, pruebas y documentación | #1–#6 |
 
----
+La misma información, con **foto y nombre**, aparece en *Menú → Créditos*.
+Ver también [`docs/empaque/ficha-tienda.md`](docs/empaque/ficha-tienda.md).
 
-## 🎵 Créditos y licencias
+### Licencias
 
-- **Motor:** [Godot Engine 4.7.2](https://godotengine.org) — licencia MIT,
-  © Godot Engine contributors.
-- **Tipografía:** “Press Start 2P”, © 2012 The Press Start 2P Project Authors
-  (cody@zone38.net), con *Reserved Font Name* “Press Start 2P”. Licencia
-  **SIL OFL 1.1** — texto completo en [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
-- **Gráficos:** dibujados por código con `CanvasItem` (`_draw`), sin sprites
-  externos. Autoría del equipo, **CC0 1.0**.
-- **Música y efectos:** sintetizados por `tools/gen_audio.py` (ondas cuadradas,
-  triangular y ruido). Autoría del equipo, **CC0 1.0**.
-- **Código:** MIT (ver [`LICENSE`](LICENSE)).
-
-La misma información aparece dentro del juego en *Menú → Créditos*.
+- **Motor:** [Godot Engine 4.7.2](https://godotengine.org) — MIT.
+- **Tipografía:** “Press Start 2P” — SIL OFL 1.1
+  ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
+- **Gráficos:** dibujados por código con `CanvasItem` (`_draw`) — CC0 1.0.
+- **Música y efectos:** sintetizados con `tools/gen_audio.py` — CC0 1.0.
+- **Código:** MIT ([`LICENSE`](LICENSE)).

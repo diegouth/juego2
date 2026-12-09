@@ -7,7 +7,8 @@ config_version=5
 [application]
 
 config/name="La Llave del Laberinto"
-config/description="Prototipo jugable 2D: menú, llave, puerta, obstáculos, vidas y créditos."
+config/description="Juego 2D: menú, llave, puerta, obstáculos, vidas, puntaje, créditos y auditoría."
+config/version="1.0.0"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -15,6 +16,7 @@ boot_splash/show_image=false
 
 [autoload]
 
+AuditLog="*res://scripts/audit_log.gd"
 GameState="*res://scripts/game_state.gd"
 
 [display]

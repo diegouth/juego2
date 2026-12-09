@@ -145,7 +145,7 @@ xdg-open docs/auditoria/visor.html
 | Tablero HTML | `docs/auditoria/visor.html` |
 | Documentación | [`docs/AUDITORIA.md`](docs/AUDITORIA.md) |
 
-![Tablero de auditoría](docs/auditoria/visor.png)
+![Tablero de auditoría](docs/auditoria/visor-doc.png)
 
 ---
 
